@@ -11,7 +11,8 @@ DEFAULT_DB_PATH = BASE_DIR / "data" / "inventory.db"
 
 @st.cache_resource
 def get_connection(db_path_str: str) -> sqlite3.Connection:
-    conn = sqlite3.connect(db_path_str, check_same_thread=False)
+    db_uri = f"{Path(db_path_str).resolve().as_uri()}?mode=ro"
+    conn = sqlite3.connect(db_uri, uri=True, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -135,12 +136,11 @@ def main() -> None:
 
     with st.sidebar:
         st.header("Configuração")
-        db_input = st.text_input("Caminho do banco SQLite", value=str(DEFAULT_DB_PATH))
         if st.button("Atualizar dados"):
             st.cache_resource.clear()
             st.rerun()
 
-    db_path = Path(db_input)
+    db_path = DEFAULT_DB_PATH
     if not db_path.exists():
         st.warning("Banco não encontrado. Execute `python -m game_inventory` para sincronizar os dados.")
         return
