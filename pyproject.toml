@@ -1,0 +1,24 @@
+[project]
+name = "games-inventory"
+version = "0.1.0"
+description = "Inventário unificado de jogos entre Steam, Epic Games e Amazon Games"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+  "pandas>=2.0",
+  "python-dotenv>=1.0",
+  "rapidfuzz>=3.0",
+  "requests>=2.31",
+  "streamlit>=1.35",
+]
+
+[project.scripts]
+games-inventory = "game_inventory.main:run"
+games-inventory-app = "game_inventory.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
